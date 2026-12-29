@@ -1,0 +1,58 @@
+{
+  "name": "git-stashes",
+  "displayName": "Stashes",
+  "description": "Browse, group, compare, and safely manage Git stashes in Source Control",
+  "version": "1.0.0",
+  "publisher": "nosh",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "stash",
+    "tags"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test test/*.test.js",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "compile": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "watch": "tsc -p tsconfig.json --watch",
+    "pretest": "npm run compile",
+    "test:coverage": "npm run compile && node --experimental-test-coverage --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@types/node": "18.19.130",
+    "@types/vscode": "1.90.0",
+    "@vscode/test-electron": "2.5.2",
+    "@vscode/vsce": "4.1.1",
+    "eslint": "9.39.1",
+    "eslint-plugin-jsdoc": "61.1.12",
+    "eslint-plugin-sonarjs": "3.0.7",
+    "globals": "16.5.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.46.4",
+    "yauzl": "3.4.0"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.13"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "11.0.13"
+    },
+    "eslint-plugin-sonarjs": {
+      "minimatch@10.1.2": "11.0.13",
+      "semver@7.7.4": "7.8.6"
+    }
+  }
+}
