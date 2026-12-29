@@ -18,6 +18,509 @@
     "stash",
     "tags"
   ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "contributes": {
+    "views": {
+      "scm": [
+        {
+          "id": "gitStashes.stashes",
+          "name": "Stashes",
+          "icon": "$(archive)"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "gitStashes.stashes",
+        "contents": "Open a trusted Git repository to organize your stashes.",
+        "when": "gitStashes.hasRepo == false"
+      }
+    ],
+    "commands": [
+      {
+        "command": "gitStashes.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.expandTags",
+        "title": "Expand Tags",
+        "icon": "$(expand-all)",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.collapseTags",
+        "title": "Collapse Tags",
+        "icon": "$(collapse-all)",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.createTag",
+        "title": "Create Tag",
+        "icon": "$(plus)",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.deleteTag",
+        "title": "Delete Tag",
+        "icon": "$(trash)",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.createStash",
+        "title": "Create Stash...",
+        "icon": "$(plus)",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.showStash",
+        "title": "Show Stash",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.showStashFile",
+        "title": "Compare with Working File",
+        "category": "Stashes",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "gitStashes.applyStashFile",
+        "title": "Apply Changes",
+        "icon": "$(repo-pull)",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.openStashFile",
+        "title": "Open Stashed File",
+        "icon": "$(go-to-file)",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.applyOrPopStash",
+        "title": "Apply / Pop Stash...",
+        "icon": "$(repo-pull)",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.applyStash",
+        "title": "Apply Stash",
+        "category": "Stashes",
+        "icon": "$(repo-pull)"
+      },
+      {
+        "command": "gitStashes.popStash",
+        "title": "Pop Stash",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.renameStash",
+        "title": "Rename Stash...",
+        "icon": "$(edit)",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.dropStash",
+        "title": "Drop Stash...",
+        "icon": "$(trash)",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.selectRepository",
+        "title": "Select Repository…",
+        "category": "Stashes",
+        "icon": "$(repo)"
+      },
+      {
+        "command": "gitStashes.manageTags",
+        "title": "Manage Tags…",
+        "category": "Stashes",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "gitStashes.clearTags",
+        "title": "Clear Tags",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.removeFromTag",
+        "title": "Remove from This Tag",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.renameTag",
+        "title": "Rename Tag…",
+        "category": "Stashes",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "gitStashes.restoreStashFile",
+        "title": "Restore Saved Version…",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.openWorkingFile",
+        "title": "Open Working File",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.removeStashFile",
+        "title": "Remove from Stash…",
+        "category": "Stashes",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "gitStashes.copyStashFile",
+        "title": "Copy to Stash…",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.moveStashFile",
+        "title": "Move to Stash…",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.completeStashOperation",
+        "title": "Complete Copy / Move…",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.cancelStashOperation",
+        "title": "Cancel Stash Operation…",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.recoverStashOperation",
+        "title": "Recover Stash Operation…",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.cleanUpRecoveryHistory",
+        "title": "Clean Up Recovery History…",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.openStagedFile",
+        "title": "Preview",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.compareStagedFile",
+        "title": "Compare with Working File",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.applyStagedFile",
+        "title": "Apply Changes",
+        "category": "Stashes"
+      },
+      {
+        "command": "gitStashes.restoreStagedFile",
+        "title": "Restore Saved Version…",
+        "category": "Stashes"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "gitStashes.selectRepository",
+          "when": "view == gitStashes.stashes",
+          "group": "navigation@0"
+        },
+        {
+          "command": "gitStashes.createStash",
+          "when": "view == gitStashes.stashes",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitStashes.createTag",
+          "when": "view == gitStashes.stashes",
+          "group": "1_tags@1"
+        },
+        {
+          "command": "gitStashes.refresh",
+          "when": "view == gitStashes.stashes",
+          "group": "navigation@2"
+        },
+        {
+          "command": "gitStashes.expandTags",
+          "when": "view == gitStashes.stashes",
+          "group": "1_tags@2"
+        },
+        {
+          "command": "gitStashes.recoverStashOperation",
+          "when": "view == gitStashes.stashes",
+          "group": "2_recovery@1"
+        },
+        {
+          "command": "gitStashes.cleanUpRecoveryHistory",
+          "when": "view == gitStashes.stashes",
+          "group": "2_recovery@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "gitStashes.applyStash",
+          "when": "view == gitStashes.stashes && viewItem == stash",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitStashes.applyStash",
+          "when": "view == gitStashes.stashes && viewItem == stash",
+          "group": "0_actions@1"
+        },
+        {
+          "command": "gitStashes.renameStash",
+          "when": "view == gitStashes.stashes && viewItem == stash",
+          "group": "inline@2"
+        },
+        {
+          "command": "gitStashes.renameStash",
+          "when": "view == gitStashes.stashes && viewItem == stash",
+          "group": "0_actions@2"
+        },
+        {
+          "command": "gitStashes.dropStash",
+          "when": "view == gitStashes.stashes && viewItem == stash",
+          "group": "inline@3"
+        },
+        {
+          "command": "gitStashes.dropStash",
+          "when": "view == gitStashes.stashes && viewItem == stash",
+          "group": "0_actions@3"
+        },
+        {
+          "command": "gitStashes.manageTags",
+          "when": "view == gitStashes.stashes && viewItem == stash",
+          "group": "1_tags@1"
+        },
+        {
+          "command": "gitStashes.removeFromTag",
+          "when": "view == gitStashes.stashes && viewItem == stash",
+          "group": "1_tags@2"
+        },
+        {
+          "command": "gitStashes.clearTags",
+          "when": "view == gitStashes.stashes && viewItem == stash",
+          "group": "1_tags@3"
+        },
+        {
+          "command": "gitStashes.showStash",
+          "when": "view == gitStashes.stashes && viewItem == stash",
+          "group": "2_stash@1"
+        },
+        {
+          "command": "gitStashes.popStash",
+          "when": "view == gitStashes.stashes && viewItem == stash",
+          "group": "2_stash@2"
+        },
+        {
+          "command": "gitStashes.applyStashFile",
+          "when": "view == gitStashes.stashes && (viewItem == stashFile || viewItem == stashFileMixed)",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitStashes.applyStashFile",
+          "when": "view == gitStashes.stashes && (viewItem == stashFile || viewItem == stashFileMixed)",
+          "group": "0_actions@1"
+        },
+        {
+          "command": "gitStashes.showStashFile",
+          "when": "view == gitStashes.stashes && (viewItem == stashFile || viewItem == stashFileMixed)",
+          "group": "inline@2"
+        },
+        {
+          "command": "gitStashes.showStashFile",
+          "when": "view == gitStashes.stashes && (viewItem == stashFile || viewItem == stashFileMixed)",
+          "group": "0_actions@2"
+        },
+        {
+          "command": "gitStashes.removeStashFile",
+          "when": "view == gitStashes.stashes && (viewItem == stashFile || viewItem == stashFileMixed)",
+          "group": "inline@3"
+        },
+        {
+          "command": "gitStashes.removeStashFile",
+          "when": "view == gitStashes.stashes && (viewItem == stashFile || viewItem == stashFileMixed)",
+          "group": "0_actions@3"
+        },
+        {
+          "command": "gitStashes.copyStashFile",
+          "when": "view == gitStashes.stashes && (viewItem == stashFile || viewItem == stashFileMixed)",
+          "group": "1_transfer@1"
+        },
+        {
+          "command": "gitStashes.moveStashFile",
+          "when": "view == gitStashes.stashes && (viewItem == stashFile || viewItem == stashFileMixed)",
+          "group": "1_transfer@2"
+        },
+        {
+          "command": "gitStashes.restoreStashFile",
+          "when": "view == gitStashes.stashes && (viewItem == stashFile || viewItem == stashFileMixed)",
+          "group": "2_file@1"
+        },
+        {
+          "command": "gitStashes.openWorkingFile",
+          "when": "view == gitStashes.stashes && (viewItem == stashFile || viewItem == stashFileMixed)",
+          "group": "2_file@2"
+        },
+        {
+          "command": "gitStashes.createStash",
+          "when": "view == gitStashes.stashes && viewItem == tag",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitStashes.createStash",
+          "when": "view == gitStashes.stashes && viewItem == tag",
+          "group": "0_actions@1"
+        },
+        {
+          "command": "gitStashes.renameTag",
+          "when": "view == gitStashes.stashes && viewItem == tag",
+          "group": "inline@2"
+        },
+        {
+          "command": "gitStashes.renameTag",
+          "when": "view == gitStashes.stashes && viewItem == tag",
+          "group": "0_actions@2"
+        },
+        {
+          "command": "gitStashes.deleteTag",
+          "when": "view == gitStashes.stashes && viewItem == tag",
+          "group": "inline@3"
+        },
+        {
+          "command": "gitStashes.deleteTag",
+          "when": "view == gitStashes.stashes && viewItem == tag",
+          "group": "0_actions@3"
+        },
+        {
+          "submenu": "gitStashes.stagedVersion",
+          "when": "view == gitStashes.stashes && viewItem == stashFileMixed",
+          "group": "0_actions@4"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "gitStashes.deleteTag",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.expandTags",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.collapseTags",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.showStash",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.showStashFile",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.applyStashFile",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.openStashFile",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.applyOrPopStash",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.applyStash",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.popStash",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.renameStash",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.dropStash",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.openStagedFile",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.compareStagedFile",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.applyStagedFile",
+          "when": "false"
+        },
+        {
+          "command": "gitStashes.restoreStagedFile",
+          "when": "false"
+        }
+      ],
+      "gitStashes.stagedVersion": [
+        {
+          "command": "gitStashes.openStagedFile",
+          "group": "actions@1"
+        },
+        {
+          "command": "gitStashes.compareStagedFile",
+          "group": "actions@2"
+        },
+        {
+          "command": "gitStashes.applyStagedFile",
+          "group": "actions@3"
+        },
+        {
+          "command": "gitStashes.restoreStagedFile",
+          "group": "actions@4"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Stashes",
+      "properties": {
+        "gitStashes.recoveryRetentionDays": {
+          "type": "integer",
+          "default": 30,
+          "minimum": 0,
+          "scope": "resource",
+          "description": "Days to keep completed stash recovery operations. Set to 0 to disable automatic expiry."
+        }
+      }
+    },
+    "submenus": [
+      {
+        "id": "gitStashes.stagedVersion",
+        "label": "Staged Version"
+      }
+    ]
+  },
+  "icon": "media/icon.png",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": false,
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Stash operations execute Git and modify workspace files."
+    }
+  },
   "scripts": {
     "lint": "eslint .",
     "test": "node --test test/*.test.js",
