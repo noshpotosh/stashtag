@@ -524,12 +524,19 @@
   "scripts": {
     "lint": "eslint .",
     "test": "node --test test/*.test.js",
+    "test:host": "node scripts/test-host.js",
     "check": "npm run lint && npm run typecheck && npm test",
+    "package": "npm run check && node scripts/package.js",
+    "package:check": "npm run package:verify",
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "compile": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "watch": "tsc -p tsconfig.json --watch",
     "pretest": "npm run compile",
+    "pretest:host": "npm run compile",
+    "vscode:prepublish": "npm run clean && npm run compile",
+    "package:verify": "node scripts/verify-package.js",
+    "test:package": "node scripts/test-host.js --package",
     "test:coverage": "npm run compile && node --experimental-test-coverage --test test/*.test.js"
   },
   "devDependencies": {
