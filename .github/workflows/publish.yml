@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: publish
     env:
-      STASHES_CHANNEL: ${{ inputs.channel }}
+      STASHTAG_CHANNEL: ${{ inputs.channel }}
       EXPECTED_SHA256: ${{ inputs.sha256 }}
     permissions:
       contents: read

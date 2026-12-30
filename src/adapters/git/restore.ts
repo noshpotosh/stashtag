@@ -83,7 +83,7 @@ export function createLayerRestore(git: RestoreGit) {
    */
   async function combineReplacements(root: string, sha: string, refs: string[], names: string[]) {
     const [base, index, untracked] = refs;
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'stashes-replacement-'));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'stashtag-replacement-'));
     const env = { GIT_INDEX_FILE: path.join(dir, 'index') };
 
     try {
@@ -133,7 +133,7 @@ export function createLayerRestore(git: RestoreGit) {
   async function applyBesideLocalIndex(
     root: string, sha: string, head: string, paths: Set<string>, guard?: WorktreeGuard
   ) {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'stashes-index-'));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'stashtag-index-'));
     const env = { GIT_INDEX_FILE: path.join(dir, 'index') };
 
     try {

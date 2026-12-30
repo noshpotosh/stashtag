@@ -17,7 +17,7 @@ const CLEANUP_RETRIES = 6;
 
 /** Exercise the selected extension in a disposable host and dispose test-owned providers and apps. */
 exports.run = async () => {
-  const extension = vscode.extensions.getExtension('Noshpotosh.git-stashes');
+  const extension = vscode.extensions.getExtension('Noshpotosh.stashtag');
 
   assert.ok(extension, 'Extension is installed');
   assert.equal(extension.packageJSON.contributes.configuration.properties['gitStashes.recoveryRetentionDays'].default, 30);
@@ -27,11 +27,11 @@ exports.run = async () => {
   const completion = extension.packageJSON.contributes.commands.find(
     ({ command }) => command === 'gitStashes.completeStashOperation'
   );
-  assert.equal(`${completion.category}: ${completion.title}`, 'Stashes: Complete Copy / Move…');
-  assert.equal(extension.id, process.env.STASHES_EXPECTED_ID);
-  assert.equal(extension.packageJSON.version, process.env.STASHES_EXPECTED_VERSION);
+  assert.equal(`${completion.category}: ${completion.title}`, 'Stashtag: Complete Copy / Move…');
+  assert.equal(extension.id, process.env.STASHTAG_EXPECTED_ID);
+  assert.equal(extension.packageJSON.version, process.env.STASHTAG_EXPECTED_VERSION);
   assert.equal(
-    path.relative(process.env.STASHES_EXPECTED_PATH, extension.extensionPath),
+    path.relative(process.env.STASHTAG_EXPECTED_PATH, extension.extensionPath),
     '',
     'Tests load the selected source or installed artifact'
   );
@@ -538,7 +538,7 @@ async function testRepeatedActivation(load, context, git, root, commands, viewId
 
 /** Force the private command to fail while exercising real diff and editing APIs. */
 async function testMergeFallback(load, scheme) {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'stashes-fallback-'));
+  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'stashtag-fallback-'));
   const { createMergeEditor } = load('adapters/vscode/mergeEditor');
   const editor = createMergeEditor(scheme, async () => {
     throw new Error('Native merge editor unavailable for fallback test');
@@ -575,7 +575,7 @@ async function testMergeFallback(load, scheme) {
 
 /** Expand an actual tree with 5,000 paths and assert subprocess bounds separately from timing. */
 async function testLargeStashTree(load) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'stashes-large-tree-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'stashtag-large-tree-'));
   const { createGitAdapter } = load('adapters/git');
   const { StashTreeProvider } = load('presentation/providers/stashTree');
   const { StashStore } = load('core/stashStore');

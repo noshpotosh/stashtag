@@ -118,7 +118,7 @@ async function validEntries() {
 
 test('a failed candidate leaves the previous package and checksum intact', async (t) => {
   const { buildPackage } = require('../scripts/package');
-  const folder = await fs.mkdtemp(path.join(require('node:os').tmpdir(), 'stashes-build-'));
+  const folder = await fs.mkdtemp(path.join(require('node:os').tmpdir(), 'stashtag-build-'));
   t.after(() => fs.rm(folder, { recursive: true, force: true }));
   const file = path.join(folder, PACKAGE_FILENAME);
   await fs.writeFile(file, 'original');

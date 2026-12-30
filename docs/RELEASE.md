@@ -2,7 +2,7 @@
 
 ## Current candidate workflow
 
-The current extension ID is `Noshpotosh.git-stashes`. Older validation records refer to the previous local publisher. Use the [current publishing instructions](DEVELOPMENT.md#marketplace-releases) for new builds.
+The current extension ID is `Noshpotosh.stashtag`. Older validation records refer to the previous local publisher and package name. Use the [current publishing instructions](DEVELOPMENT.md#marketplace-releases) for new builds.
 
 The manifest supplies the version. Run `npm run package` for the stable channel, `npm run package:verify` to inspect the exact archive and checksum, and `npm run test:package` to install it in a disposable profile. See [development instructions](DEVELOPMENT.md) for channel selection and host tests. CI builds and tests a package per platform and editor version. For release sign-off, verify the same reviewed archive on each target. Marketplace publication requires a separate manual dispatch from main.
 

@@ -12,7 +12,7 @@ export interface RepositoryPickerAccess {
  * @param ui Shows repository choices and selection feedback.
  * @param repositories Discovers available repositories and saves the selected root.
  * @param refresh Reloads stash data after the picker completes.
- * @returns The Select Stashes Repository command handler.
+ * @returns The Select Stashtag Repository command handler.
  */
 export function createRepositoryCommands(
   ui: CommandUI,
@@ -40,7 +40,7 @@ export function createRepositoryCommands(
         return;
       }
       const choice = await ui.window.showQuickPick(choices, {
-        title: 'Select Stashes Repository',
+        title: 'Select Stashtag Repository',
         placeHolder: 'This selection stays fixed when you change editors'
       });
 

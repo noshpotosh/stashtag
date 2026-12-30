@@ -2,6 +2,7 @@
 
 ## 1.0.0 release candidate
 
+- Rename the extension to Stashtag (`Noshpotosh.stashtag`). Disable older local builds before installing to avoid duplicate commands.
 - Restore staged and unstaged changes separately when applying or popping a stash. Keep unrelated staged work intact.
 - Show staged-only edits and offer a Staged Version menu for files with different staged and final versions.
 - Offer to save unsaved files in the selected repository before creating a stash. Show affected unsaved files before Apply or Pop.
@@ -38,7 +39,7 @@
 
 ## 0.3.0 beta
 
-- Unified Stashes tree with visible line statistics, branch details, and read-only file previews.
+- Unified Stashtag tree with visible line statistics, branch details, and read-only file previews.
 - Explicit repository-local tags shared across linked worktrees, with migration from existing filters.
 - Merge individual file changes without changing the index; resolve conflicts in VS Code's merge editor.
 - Remove, copy, and move stash files, preserving staged and untracked snapshots.

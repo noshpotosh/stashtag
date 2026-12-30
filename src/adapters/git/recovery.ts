@@ -57,7 +57,7 @@ export function createRecoveryStore(git: Pick<GitAdapter, 'commonDirectory' | 'r
     return withOwnedLock(lock, operation, {
       failFast: true,
       locked: () => new RepositoryBusyError(
-        `Another operation holds the Stashes lock for ${root}. Nothing changed.`
+        `Another operation holds the Stashtag lock for ${root}. Nothing changed.`
       )
     });
   }

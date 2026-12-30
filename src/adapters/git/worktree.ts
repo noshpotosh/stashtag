@@ -66,7 +66,7 @@ export async function replaceFile(
   const original = source ? await inspect(source) : undefined;
 
   await fs.mkdir(folder, { recursive: true });
-  const staging = await fs.mkdtemp(path.join(folder, '.git-stashes-'));
+  const staging = await fs.mkdtemp(path.join(folder, '.stashtag-'));
   const temp = path.join(staging, 'content');
 
   try {

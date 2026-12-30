@@ -1,6 +1,6 @@
 # Agent guidelines
 
-Stashes is a VS Code extension written in strict TypeScript, compiled to CommonJS in `dist/`. Keep code simple, semantic, and easy to review.
+Stashtag is a VS Code extension written in strict TypeScript, compiled to CommonJS in `dist/`. Keep code simple, semantic, and easy to review.
 
 ## Architecture and safety
 

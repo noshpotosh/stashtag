@@ -17,7 +17,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         trustListener?.dispose();
         trustListener = undefined;
         void activate(context).catch((error) => {
-          void vscode.window.showErrorMessage(`Stashes: ${String(error)}`);
+          void vscode.window.showErrorMessage(`Stashtag: ${String(error)}`);
         });
       });
       context.subscriptions.push(trustListener);

@@ -576,12 +576,12 @@ test('tracked binary sizes batch unique blobs and use the saved side of each cha
 
 /** Initialize a real repository and register recursive cleanup before populating it. */
 async function fixture(t) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'stashes-test-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'stashtag-test-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const run = (...args) => git.runGit(root, args);
   const write = (name, data) => fs.writeFile(path.join(root, name), data);
   await run('init');
-  await run('config', 'user.name', 'Stashes Test');
+  await run('config', 'user.name', 'Stashtag Test');
   await run('config', 'user.email', 'test@example.invalid');
   await run('config', 'core.autocrlf', 'false');
   await write('file.txt', 'base\n');

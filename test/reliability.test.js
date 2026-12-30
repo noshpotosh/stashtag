@@ -305,8 +305,8 @@ test('clean reload removes edited transfer results while abandoned results are r
 
   const tempRoot = await temp(t);
   const previous = path.join(tempRoot, 'git-stashes-abandoned');
-  const legacy = path.join(tempRoot, 'git-stashes-legacy');
-  const live = path.join(tempRoot, 'git-stashes-live');
+  const legacy = path.join(tempRoot, 'stashtag-merge-legacy');
+  const live = path.join(tempRoot, 'stashtag-merge-live');
   const filename = '0-' + randomUUID() + '-result';
   await Promise.all([previous, legacy, live].map(async (dir) => {
     await fs.mkdir(dir);
@@ -331,7 +331,7 @@ test('clean reload removes edited transfer results while abandoned results are r
 });
 
 async function temp(t) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'stashes-reliability-test-'));
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'stashtag-reliability-test-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   return root;
 }

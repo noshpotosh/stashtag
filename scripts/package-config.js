@@ -1,9 +1,9 @@
 const path = require('node:path');
 const manifest = require('../package.json');
 
-const CHANNEL = process.env.STASHES_CHANNEL ?? 'stable';
+const CHANNEL = process.env.STASHTAG_CHANNEL ?? 'stable';
 if (!['stable', 'pre-release'].includes(CHANNEL)) {
-  throw new Error('STASHES_CHANNEL must be stable or pre-release.');
+  throw new Error('STASHTAG_CHANNEL must be stable or pre-release.');
 }
 
 const PROJECT_ROOT = path.resolve(__dirname, '..');
