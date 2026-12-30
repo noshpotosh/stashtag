@@ -81,7 +81,7 @@ export function registerCommand(ui: CommandUI, id: string, handler: Command) {
 
       return await handler(item);
     } catch (error) {
-      await ui.window.showErrorMessage(`Stashes: ${errorMessage(error)}`);
+      await ui.window.showErrorMessage(`Stashtag: ${errorMessage(error)}`);
     }
   });
 }

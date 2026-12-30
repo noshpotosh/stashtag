@@ -37,7 +37,7 @@ import { createViews } from './presentation/views';
  */
 export function createApplication(context: vscode.ExtensionContext) {
   const reportError = (error: unknown) => {
-    void vscode.window.showErrorMessage(`Stashes: ${errorMessage(error)}`);
+    void vscode.window.showErrorMessage(`Stashtag: ${errorMessage(error)}`);
   };
 
   const subscriptions: Disposable[] = [];

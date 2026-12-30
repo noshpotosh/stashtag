@@ -53,8 +53,8 @@ const REQUIRED_FILES = [
   'README.md',
   'CHANGELOG.md',
   'media/icon.png',
-  'media/stashes.svg',
-  'media/stashes.png',
+  'media/stashtag.svg',
+  'media/stashtag.png',
   'media/apply-file-confirmation.png'
 ];
 const PACKAGED_FILENAMES = {
@@ -203,7 +203,7 @@ function verifyChannel(xml, channel) {
 }
 
 if (require.main === module) {
-  verify(process.env.STASHES_VSIX ? path.resolve(process.env.STASHES_VSIX) : PACKAGE_PATH).catch(
+  verify(process.env.STASHTAG_VSIX ? path.resolve(process.env.STASHTAG_VSIX) : PACKAGE_PATH).catch(
     (error) => {
       console.error(error);
       process.exitCode = 1;

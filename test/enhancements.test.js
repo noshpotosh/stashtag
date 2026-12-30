@@ -371,7 +371,7 @@ test('repository metadata imports once, shares worktrees, and follows rename', a
   assert.equal(metadata.branch(renamed.sha), source.branch);
 
   // Git 2.32 cannot stash untracked nested worktree directories.
-  const linked = await fs.mkdtemp(path.join(os.tmpdir(), 'stashes-linked-'));
+  const linked = await fs.mkdtemp(path.join(os.tmpdir(), 'stashtag-linked-'));
   t.after(() => fs.rm(linked, { recursive: true, force: true }));
   await f.run('worktree', 'add', '-b', 'linked', linked);
   const another = createRepositoryMetadata(f.git.commonDirectory, () => []);
@@ -660,7 +660,7 @@ async function fixture(t) {
 test('another host cannot push between selector verification and drop', async (t) => {
   const f = await fixture(t);
   // Git 2.32 cannot stash untracked nested worktree directories.
-  const linked = await fs.mkdtemp(path.join(os.tmpdir(), 'stashes-linked-'));
+  const linked = await fs.mkdtemp(path.join(os.tmpdir(), 'stashtag-linked-'));
   t.after(() => fs.rm(linked, { recursive: true, force: true }));
   await f.run('worktree', 'add', '-b', 'linked', linked);
   await f.write('file.txt', 'first');
@@ -812,7 +812,7 @@ test('interruption before publication retains original bytes and removes tempora
   const files = await fs.readdir(f.root);
   assert.equal(files.filter((name) => name.toLowerCase() === 'file.txt').length, 1);
   assert.equal(await f.read(files.includes('FILE.txt') ? 'FILE.txt' : 'file.txt'), original);
-  assert.ok(files.every((name) => !name.startsWith('.git-stashes-')));
+  assert.ok(files.every((name) => !name.startsWith('.stashtag-')));
 });
 
 test('disposal during a queued merge prevents late writes after the queue resumes', async (t) => {

@@ -18,8 +18,8 @@ const { runGit } = createGitAdapter();
 
 /** Run source or packaged host tests and remove the temporary workspace and profile on exit. */
 async function testHost() {
-  const packagePath = process.env.STASHES_VSIX
-    ? path.resolve(process.env.STASHES_VSIX)
+  const packagePath = process.env.STASHTAG_VSIX
+    ? path.resolve(process.env.STASHTAG_VSIX)
     : process.argv.includes('--package')
       ? PACKAGE_PATH
       : undefined;
@@ -27,7 +27,7 @@ async function testHost() {
     await verify(packagePath);
   }
 
-  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'stashes-host-'));
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'stashtag-host-'));
 
   try {
     const workspace = path.join(temp, 'workspace');
@@ -64,7 +64,7 @@ async function testHost() {
       );
 
       const installed = (await fs.readdir(path.join(temp, 'extensions'))).find((name) =>
-        name.startsWith(`${EXTENSION_ID}-${manifest.version}`)
+        name.toLowerCase().startsWith(`${EXTENSION_ID.toLowerCase()}-${manifest.version}`)
       );
       if (!installed) {
         throw new Error('Packaged extension installation failed');
@@ -89,9 +89,9 @@ async function testHost() {
         // Electron can strip empty GIT_CONFIG_VALUE_n variables, leaving invalid pairs.
         // The disposable local repository needs no caller-supplied command configuration.
         GIT_CONFIG_COUNT: '0',
-        STASHES_EXPECTED_PATH: extensionPath,
-        STASHES_EXPECTED_ID: EXTENSION_ID,
-        STASHES_EXPECTED_VERSION: manifest.version
+        STASHTAG_EXPECTED_PATH: extensionPath,
+        STASHTAG_EXPECTED_ID: EXTENSION_ID,
+        STASHTAG_EXPECTED_VERSION: manifest.version
       },
       extensionTestsPath: path.resolve(__dirname, '../test/host/index.js'),
       launchArgs: [

@@ -1,9 +1,9 @@
 {
-  "name": "git-stashes",
-  "displayName": "Stashes",
+  "name": "stashtag",
+  "displayName": "Stashtag",
   "description": "Browse, group, compare, and safely manage Git stashes in Source Control",
   "version": "1.0.0",
-  "publisher": "nosh",
+  "publisher": "Noshpotosh",
   "private": true,
   "license": "MIT",
   "repository": {
@@ -38,7 +38,7 @@
       "scm": [
         {
           "id": "gitStashes.stashes",
-          "name": "Stashes",
+          "name": "Stashtag",
           "icon": "$(archive)"
         }
       ]
@@ -55,183 +55,183 @@
         "command": "gitStashes.refresh",
         "title": "Refresh",
         "icon": "$(refresh)",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.expandTags",
         "title": "Expand Tags",
         "icon": "$(expand-all)",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.collapseTags",
         "title": "Collapse Tags",
         "icon": "$(collapse-all)",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.createTag",
         "title": "Create Tag",
         "icon": "$(plus)",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.deleteTag",
         "title": "Delete Tag",
         "icon": "$(trash)",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.createStash",
         "title": "Create Stash...",
         "icon": "$(plus)",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.showStash",
         "title": "Show Stash",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.showStashFile",
         "title": "Compare with Working File",
-        "category": "Stashes",
+        "category": "Stashtag",
         "icon": "$(diff)"
       },
       {
         "command": "gitStashes.applyStashFile",
         "title": "Apply Changes",
         "icon": "$(repo-pull)",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.openStashFile",
         "title": "Open Stashed File",
         "icon": "$(go-to-file)",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.applyOrPopStash",
         "title": "Apply / Pop Stash...",
         "icon": "$(repo-pull)",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.applyStash",
         "title": "Apply Stash",
-        "category": "Stashes",
+        "category": "Stashtag",
         "icon": "$(repo-pull)"
       },
       {
         "command": "gitStashes.popStash",
         "title": "Pop Stash",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.renameStash",
         "title": "Rename Stash...",
         "icon": "$(edit)",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.dropStash",
         "title": "Drop Stash...",
         "icon": "$(trash)",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.selectRepository",
         "title": "Select Repository…",
-        "category": "Stashes",
+        "category": "Stashtag",
         "icon": "$(repo)"
       },
       {
         "command": "gitStashes.manageTags",
         "title": "Manage Tags…",
-        "category": "Stashes",
+        "category": "Stashtag",
         "icon": "$(tag)"
       },
       {
         "command": "gitStashes.clearTags",
         "title": "Clear Tags",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.removeFromTag",
         "title": "Remove from This Tag",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.renameTag",
         "title": "Rename Tag…",
-        "category": "Stashes",
+        "category": "Stashtag",
         "icon": "$(edit)"
       },
       {
         "command": "gitStashes.restoreStashFile",
         "title": "Restore Saved Version…",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.openWorkingFile",
         "title": "Open Working File",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.removeStashFile",
         "title": "Remove from Stash…",
-        "category": "Stashes",
+        "category": "Stashtag",
         "icon": "$(trash)"
       },
       {
         "command": "gitStashes.copyStashFile",
         "title": "Copy to Stash…",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.moveStashFile",
         "title": "Move to Stash…",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.completeStashOperation",
         "title": "Complete Copy / Move…",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.cancelStashOperation",
         "title": "Cancel Stash Operation…",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.recoverStashOperation",
         "title": "Recover Stash Operation…",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.cleanUpRecoveryHistory",
         "title": "Clean Up Recovery History…",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.openStagedFile",
         "title": "Preview",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.compareStagedFile",
         "title": "Compare with Working File",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.applyStagedFile",
         "title": "Apply Changes",
-        "category": "Stashes"
+        "category": "Stashtag"
       },
       {
         "command": "gitStashes.restoreStagedFile",
         "title": "Restore Saved Version…",
-        "category": "Stashes"
+        "category": "Stashtag"
       }
     ],
     "menus": {
@@ -500,7 +500,7 @@
       ]
     },
     "configuration": {
-      "title": "Stashes",
+      "title": "Stashtag",
       "properties": {
         "gitStashes.recoveryRetentionDays": {
           "type": "integer",

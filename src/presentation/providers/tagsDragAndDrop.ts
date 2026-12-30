@@ -4,8 +4,8 @@ import type { RepositoryMetadataPort } from '../../core/ports';
 import type { StashStore } from '../../core/stashStore';
 import type { StashNode } from './stashTree';
 
-const STASH_MIME = 'application/vnd.git-stashes.stash';
-const TAGS_MIME = 'application/vnd.code.tree.gitstashes.tags';
+const STASH_MIME = 'application/vnd.stashtag.stash';
+const TAGS_MIME = 'application/vnd.code.tree.stashtag.tags';
 
 /** Translate tree drops into tag mutations and refresh after successful changes. */
 export class TagsDragAndDropController implements vscode.TreeDragAndDropController<StashNode> {

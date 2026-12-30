@@ -3,7 +3,8 @@ import * as os from 'node:os';
 import * as path from 'node:path';
 import { isAbandoned, localOwner } from '../storage/ownedLock';
 
-const TEMP_PREFIX = 'git-stashes-';
+const TEMP_PREFIX = 'stashtag-merge-';
+const RESULT_PREFIXES = [TEMP_PREFIX, 'git-stashes-'];
 const MARKER = '.transfer.json';
 const NOTIFIED = '.transfer-notified';
 
@@ -41,7 +42,7 @@ export async function abandonedTransferResults(common: string, temp = os.tmpdir(
   const results: string[] = [];
 
   for (const entry of await fs.readdir(temp, { withFileTypes: true })) {
-    if (!entry.isDirectory() || !entry.name.startsWith(TEMP_PREFIX)) {
+    if (!entry.isDirectory() || !RESULT_PREFIXES.some((prefix) => entry.name.startsWith(prefix))) {
       continue;
     }
 
