@@ -3,7 +3,7 @@
   "displayName": "Stashes",
   "description": "Browse, group, compare, and safely manage Git stashes in Source Control",
   "version": "1.0.0",
-  "publisher": "nosh",
+  "publisher": "Noshpotosh",
   "private": true,
   "license": "MIT",
   "repository": {

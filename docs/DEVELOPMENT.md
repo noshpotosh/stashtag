@@ -74,7 +74,7 @@ Pull requests and pushes to `main` or `develop` run CI on Linux, macOS and Windo
 
 ## Marketplace releases
 
-Before the first release, confirm access to publisher `nosh` and configure Marketplace trusted publishing for `nosh.git-stashes` with repository `noshpotosh/stashtag`, workflow `publish.yml` and environment `publish`. Restrict that GitHub environment to the `main` branch. Keep `VSCE_PAT` unset.
+Before the first release, confirm access to publisher `Noshpotosh` and configure Marketplace trusted publishing for `Noshpotosh.git-stashes` with repository `noshpotosh/stashtag`, workflow `publish.yml` and environment `publish`. Restrict that GitHub environment to the `main` branch. Keep `VSCE_PAT` unset.
 
 1. Review [release evidence](RELEASE.md) and complete outstanding acceptance checks. Use a fresh version in `package.json` for every published release.
 2. From the reviewed `main` commit, set `STASHES_CHANNEL=pre-release` or `stable` in your shell for all steps. Run `npm run package`, `npm run package:verify` and `npm run test:package`. Retain the SHA-256 from this review.

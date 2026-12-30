@@ -17,7 +17,7 @@ const CLEANUP_RETRIES = 6;
 
 /** Exercise the selected extension in a disposable host and dispose test-owned providers and apps. */
 exports.run = async () => {
-  const extension = vscode.extensions.getExtension('nosh.git-stashes');
+  const extension = vscode.extensions.getExtension('Noshpotosh.git-stashes');
 
   assert.ok(extension, 'Extension is installed');
   assert.equal(extension.packageJSON.contributes.configuration.properties['gitStashes.recoveryRetentionDays'].default, 30);

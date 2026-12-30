@@ -64,7 +64,7 @@ async function testHost() {
       );
 
       const installed = (await fs.readdir(path.join(temp, 'extensions'))).find((name) =>
-        name.startsWith(`${EXTENSION_ID}-${manifest.version}`)
+        name.toLowerCase().startsWith(`${EXTENSION_ID.toLowerCase()}-${manifest.version}`)
       );
       if (!installed) {
         throw new Error('Packaged extension installation failed');
