@@ -12,6 +12,14 @@ Stashtag is a VS Code extension written in strict TypeScript, compiled to Common
 - Public command IDs, settings, view IDs, document schemes, extension identity, and persisted metadata are compatibility contracts.
 - No runtime npm dependencies. Use Node built-ins and the VS Code API.
 
+## Branch workflow
+
+- Create feature branches from the latest `develop` and raise PRs into `develop`. Commit to `main` and `develop` only through PRs.
+- Merge once all CI checks pass and review conversations are resolved, keeping branch protection and checks enabled.
+- Squash-merge feature PRs into `develop`. Release with a `develop` → `main` PR and squash merge; `main` holds released versions.
+- After a release, create a temporary sync branch from the latest `develop`, merge `origin/main` into it, and raise a PR into `develop`. Merge that sync PR with a merge commit, preserving ancestry; do not squash or rebase the sync. Complete this before starting the next feature batch.
+- Keep `main`, `develop`, and recovery stashes. Delete temporary branches only after verifying their work is included in a merged PR and they have no later unmerged commits.
+
 ## Code conventions
 
 - Use two spaces, single quotes, and semicolons. Separate logical chunks with blank lines; expand multi-statement blocks.
