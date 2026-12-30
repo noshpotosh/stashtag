@@ -255,7 +255,11 @@ exports.run = async () => {
   // Repeated application lifecycles must not leak command registrations or providers.
   await vscode.commands.executeCommand('workbench.view.explorer');
   console.log('Lifecycle test: dispose the original application.');
-  await load('extension').deactivate();
+  // Windows drive casing and short paths can give require() a second module instance.
+  // Dispose the one VS Code activated, which owns the registered commands.
+  const entry = await fs.realpath(path.join(extension.extensionPath, extension.packageJSON.main));
+  const active = await findActiveModule(entry);
+  await active.deactivate();
   console.log('Lifecycle test: reopen Source Control before reactivation.');
   await vscode.commands.executeCommand('workbench.view.scm');
   await sleep(LIFECYCLE_SETTLE_MS);
@@ -445,6 +449,17 @@ exports.run = async () => {
     'Extension host activation, commands, repository, documents, and diff checks passed.'
   );
 };
+
+/** Locate the loaded entry point by its canonical filesystem path. */
+async function findActiveModule(entry) {
+  for (const file of Object.keys(require.cache)) {
+    if (path.basename(file) === path.basename(entry) && !path.relative(entry, await fs.realpath(file))) {
+      return require.cache[file].exports;
+    }
+  }
+
+  throw new Error(`Missing active extension module for ${entry}`);
+}
 
 /** Exercise real activation and persisted notification claims with a saved result on disk. */
 async function testRepeatedActivation(load, context, git, root, commands, viewId) {
