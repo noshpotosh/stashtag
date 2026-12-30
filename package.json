@@ -2,7 +2,7 @@
   "name": "stashtag",
   "displayName": "Stashtag",
   "description": "Browse, group, compare, and safely manage Git stashes in Source Control",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "Noshpotosh",
   "private": true,
   "license": "MIT",
@@ -518,7 +518,7 @@
       }
     ]
   },
-  "icon": "media/icon.png",
+  "icon": ".github/project-icon.png",
   "extensionKind": [
     "workspace"
   ],

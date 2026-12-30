@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Use the blue Stashtag portfolio icon in the Marketplace and VS Code Extensions view.
+
 ## 1.0.0 release candidate
 
 - Rename the extension to Stashtag (`Noshpotosh.stashtag`). Disable older local builds before installing to avoid duplicate commands.

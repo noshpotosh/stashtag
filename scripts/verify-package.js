@@ -52,7 +52,7 @@ const REQUIRED_FILES = [
   'LICENSE',
   'README.md',
   'CHANGELOG.md',
-  'media/icon.png',
+  '.github/project-icon.png',
   'media/stashtag.svg',
   'media/stashtag.png',
   'media/apply-file-confirmation.png'

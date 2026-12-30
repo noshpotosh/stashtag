@@ -4,7 +4,7 @@
 !README.md
 !CHANGELOG.md
 !dist/**/*.js
-!media/icon.png
+!.github/project-icon.png
 !media/stashtag.svg
 !media/stashtag.png
 !media/apply-file-confirmation.png
