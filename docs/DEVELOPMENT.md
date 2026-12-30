@@ -68,10 +68,18 @@ F5 launches the development extension. `npm run watch` rebuilds source changes.
 
 `test:package` verifies and installs the selected archive before running host tests. `STASHES_VSIX` can override its path (also supported by `test:host`); an override must match this checkout's manifest and compiled files. It fails on missing or inconsistent artifacts. Package tests do not rebuild, so they exercise the reviewed artifact. `package:check` remains an alias for archive verification.
 
-CI builds once on Linux. Each host job verifies the downloaded package against the build digest and clean local bytes before running the source and installed tests. Use LF line endings on all platforms. The matrix covers stable and VS Code 1.90.0 on Linux, macOS and Windows. The minimum Linux job builds Git 2.32.0 from a pinned archive. Keep linked worktree fixtures outside the first checkout because Git 2.32 treats nested worktrees as untracked directories during stash creation.
+## GitHub Actions
 
-## Release evidence
+Pull requests and pushes to `main` or `develop` run CI on Linux, macOS and Windows. Each job uses Node 24, runs `npm ci` and `npm run package`, then installs and tests its own verified VSIX on VS Code 1.90.0 or stable. The six builds check compatibility. Release acceptance still uses one reviewed archive. Run `npm run test:coverage` locally for coverage.
 
-See [release validation](RELEASE.md) for dated results and remaining platform/manual checks. README links remain local until canonical hosting is chosen. No publishing command is provided by this local workflow.
+## Marketplace releases
 
-`npm run test:coverage` compiles and runs the Node suite with Node's built-in line and branch coverage reporter. CI reports coverage without a minimum threshold. A separate weekly Linux job installs the VSIX in Insiders and checks both the native merge tab and the forced diff fallback.
+Before the first release, confirm access to publisher `nosh` and configure Marketplace trusted publishing for `nosh.git-stashes` with repository `noshpotosh/stashtag`, workflow `publish.yml` and environment `publish`. Restrict that GitHub environment to the `main` branch. Keep `VSCE_PAT` unset.
+
+1. Review [release evidence](RELEASE.md) and complete outstanding acceptance checks. Use a fresh version in `package.json` for every published release.
+2. From the reviewed `main` commit, set `STASHES_CHANNEL=pre-release` or `stable` in your shell for all steps. Run `npm run package`, `npm run package:verify` and `npm run test:package`. Retain the SHA-256 from this review.
+3. Attach that exact VSIX from `artifacts/` to a published GitHub Release tagged `v<package.json version>` at the reviewed commit. The read-only workflow needs a published release. Keep the generated filename.
+4. In **Actions → Publish Marketplace → Run workflow**, select `main`, supply the reviewed lowercase SHA-256 and choose the matching channel. The default is pre-release.
+5. The workflow downloads the VSIX, checks its digest, compiles and tests the checkout, compares the package with the local build, and tests it on VS Code 1.90.0. It rechecks the digest before passing the same file to VSCE with OIDC. A mismatch stops publication. Check the listing, version, channel and screenshots after publication.
+
+Pushes, merges and tags never publish the extension or create a GitHub Release.

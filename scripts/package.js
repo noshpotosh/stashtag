@@ -17,7 +17,6 @@ async function buildPackage(destination = PACKAGE_PATH, build = createVSIX, insp
       cwd: PROJECT_ROOT,
       packagePath: candidate,
       preRelease: CHANNEL === 'pre-release',
-      allowMissingRepository: true,
       rewriteRelativeLinks: false,
       dependencies: false
     });

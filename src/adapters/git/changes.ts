@@ -14,6 +14,8 @@ import { createMergeDirectory, markTransferResults } from './transferResults';
 import { createRecoveryStore, type OperationJournal as Journal } from './recovery';
 
 const MERGE_CONFLICT_EXIT_CODE_MAX = 127;
+// Windows can briefly retain a directory handle after the merge editor closes.
+const MERGE_CLEANUP_RETRIES = 6;
 
 interface Entry {
   mode: string;
@@ -395,7 +397,7 @@ export function createChangeAdapter(
 
     if (session) {
       sessions.delete(id);
-      await fs.rm(session.dir, { recursive: true, force: true });
+      await fs.rm(session.dir, { recursive: true, force: true, maxRetries: MERGE_CLEANUP_RETRIES });
     }
   }
 

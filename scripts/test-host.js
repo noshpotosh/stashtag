@@ -33,6 +33,7 @@ async function testHost() {
     const workspace = path.join(temp, 'workspace');
     await fs.mkdir(workspace);
     await runGit(workspace, ['init']);
+    await runGit(workspace, ['config', 'core.autocrlf', 'false']);
     await runGit(workspace, ['config', 'user.name', 'Extension Test']);
     await runGit(workspace, ['config', 'user.email', 'test@example.invalid']);
     await fs.writeFile(path.join(workspace, 'example.txt'), 'original\n');
@@ -106,7 +107,7 @@ async function testHost() {
       ]
     });
   } finally {
-    await fs.rm(temp, { recursive: true, force: true });
+    await fs.rm(temp, { recursive: true, force: true, maxRetries: 6 });
   }
 }
 

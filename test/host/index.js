@@ -13,6 +13,7 @@ const STATS_POLL_ATTEMPTS = 50;
 const STATS_POLL_MS = 20;
 const LIFECYCLE_SETTLE_MS = 200;
 const MERGE_EDITOR_SETTLE_MS = 500;
+const CLEANUP_RETRIES = 6;
 
 /** Exercise the selected extension in a disposable host and dispose test-owned providers and apps. */
 exports.run = async () => {
@@ -30,8 +31,8 @@ exports.run = async () => {
   assert.equal(extension.id, process.env.STASHES_EXPECTED_ID);
   assert.equal(extension.packageJSON.version, process.env.STASHES_EXPECTED_VERSION);
   assert.equal(
-    path.resolve(extension.extensionPath),
-    path.resolve(process.env.STASHES_EXPECTED_PATH),
+    path.relative(process.env.STASHES_EXPECTED_PATH, extension.extensionPath),
+    '',
     'Tests load the selected source or installed artifact'
   );
 
@@ -254,7 +255,11 @@ exports.run = async () => {
   // Repeated application lifecycles must not leak command registrations or providers.
   await vscode.commands.executeCommand('workbench.view.explorer');
   console.log('Lifecycle test: dispose the original application.');
-  await load('extension').deactivate();
+  // Windows drive casing and short paths can give require() a second module instance.
+  // Dispose the one VS Code activated, which owns the registered commands.
+  const entry = await fs.realpath(path.join(extension.extensionPath, extension.packageJSON.main));
+  const active = await findActiveModule(entry);
+  await active.deactivate();
   console.log('Lifecycle test: reopen Source Control before reactivation.');
   await vscode.commands.executeCommand('workbench.view.scm');
   await sleep(LIFECYCLE_SETTLE_MS);
@@ -445,6 +450,17 @@ exports.run = async () => {
   );
 };
 
+/** Locate the loaded entry point by its canonical filesystem path. */
+async function findActiveModule(entry) {
+  for (const file of Object.keys(require.cache)) {
+    if (path.basename(file) === path.basename(entry) && !path.relative(entry, await fs.realpath(file))) {
+      return require.cache[file].exports;
+    }
+  }
+
+  throw new Error(`Missing active extension module for ${entry}`);
+}
+
 /** Exercise real activation and persisted notification claims with a saved result on disk. */
 async function testRepeatedActivation(load, context, git, root, commands, viewId) {
   const { createApplication } = load('container');
@@ -516,7 +532,7 @@ async function testRepeatedActivation(load, context, git, root, commands, viewId
     assert.equal(await fs.readFile(path.join(directory, filename), 'utf8'), 'saved result\n');
   } finally {
     StashTreeProvider.prototype.getChildren = originalGetChildren;
-    await fs.rm(directory, { recursive: true, force: true });
+    await fs.rm(directory, { recursive: true, force: true, maxRetries: CLEANUP_RETRIES });
   }
 }
 
@@ -553,7 +569,7 @@ async function testMergeFallback(load, scheme) {
   } finally {
     await vscode.commands.executeCommand('workbench.action.closeAllEditors');
     editor.dispose();
-    await fs.rm(directory, { recursive: true, force: true });
+    await fs.rm(directory, { recursive: true, force: true, maxRetries: CLEANUP_RETRIES });
   }
 }
 
@@ -609,7 +625,7 @@ async function testLargeStashTree(load) {
   } finally {
     provider.dispose();
     store.dispose();
-    await fs.rm(root, { recursive: true, force: true, maxRetries: 5 });
+    await fs.rm(root, { recursive: true, force: true, maxRetries: CLEANUP_RETRIES });
   }
 }
 

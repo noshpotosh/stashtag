@@ -6,6 +6,14 @@
   "publisher": "nosh",
   "private": true,
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/noshpotosh/stashtag.git"
+  },
+  "bugs": {
+    "url": "https://github.com/noshpotosh/stashtag/issues"
+  },
+  "homepage": "https://github.com/noshpotosh/stashtag#readme",
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -535,6 +543,7 @@
     "pretest": "npm run compile",
     "pretest:host": "npm run compile",
     "vscode:prepublish": "npm run clean && npm run compile",
+    "publish:marketplace": "node scripts/publish.js",
     "package:verify": "node scripts/verify-package.js",
     "test:package": "node scripts/test-host.js --package",
     "test:coverage": "npm run compile && node --experimental-test-coverage --test test/*.test.js"
