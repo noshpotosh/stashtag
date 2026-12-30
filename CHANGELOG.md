@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1 pre-release
+## 1.0.1
 
 - Use the blue Stashtag portfolio icon in the Marketplace and VS Code Extensions view.
 
