@@ -30,8 +30,8 @@ exports.run = async () => {
   assert.equal(extension.id, process.env.STASHES_EXPECTED_ID);
   assert.equal(extension.packageJSON.version, process.env.STASHES_EXPECTED_VERSION);
   assert.equal(
-    path.resolve(extension.extensionPath),
-    path.resolve(process.env.STASHES_EXPECTED_PATH),
+    path.relative(process.env.STASHES_EXPECTED_PATH, extension.extensionPath),
+    '',
     'Tests load the selected source or installed artifact'
   );
 

@@ -489,9 +489,9 @@ test('stash file details retain saved staging, binary sizes, and executable chan
   await f.write(binaryName, Buffer.from([0, 1, 2, 3, 4]));
   await f.run('add', binaryName);
   await f.run('rm', 'removed.bin');
-  await f.run('config', 'core.filemode', 'true');
-  await fs.chmod(path.join(f.root, 'script.sh'), 0o755);
-  await f.run('add', 'script.sh');
+  // Record the executable bit in Git even on filesystems without POSIX modes.
+  await f.run('config', 'core.filemode', 'false');
+  await f.run('update-index', '--chmod=+x', 'script.sh');
   await f.run('mv', 'rename.txt', 'renamed.txt');
   await f.write('untracked.bin', Buffer.from([0, 4, 5, 6]));
   const stash = await f.stash('file details');
