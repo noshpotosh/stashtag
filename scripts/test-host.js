@@ -107,7 +107,7 @@ async function testHost() {
       ]
     });
   } finally {
-    await fs.rm(temp, { recursive: true, force: true });
+    await fs.rm(temp, { recursive: true, force: true, maxRetries: 6 });
   }
 }
 

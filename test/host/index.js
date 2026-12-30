@@ -13,6 +13,7 @@ const STATS_POLL_ATTEMPTS = 50;
 const STATS_POLL_MS = 20;
 const LIFECYCLE_SETTLE_MS = 200;
 const MERGE_EDITOR_SETTLE_MS = 500;
+const CLEANUP_RETRIES = 6;
 
 /** Exercise the selected extension in a disposable host and dispose test-owned providers and apps. */
 exports.run = async () => {
@@ -516,7 +517,7 @@ async function testRepeatedActivation(load, context, git, root, commands, viewId
     assert.equal(await fs.readFile(path.join(directory, filename), 'utf8'), 'saved result\n');
   } finally {
     StashTreeProvider.prototype.getChildren = originalGetChildren;
-    await fs.rm(directory, { recursive: true, force: true });
+    await fs.rm(directory, { recursive: true, force: true, maxRetries: CLEANUP_RETRIES });
   }
 }
 
@@ -553,7 +554,7 @@ async function testMergeFallback(load, scheme) {
   } finally {
     await vscode.commands.executeCommand('workbench.action.closeAllEditors');
     editor.dispose();
-    await fs.rm(directory, { recursive: true, force: true });
+    await fs.rm(directory, { recursive: true, force: true, maxRetries: CLEANUP_RETRIES });
   }
 }
 
@@ -609,7 +610,7 @@ async function testLargeStashTree(load) {
   } finally {
     provider.dispose();
     store.dispose();
-    await fs.rm(root, { recursive: true, force: true, maxRetries: 5 });
+    await fs.rm(root, { recursive: true, force: true, maxRetries: CLEANUP_RETRIES });
   }
 }
 
