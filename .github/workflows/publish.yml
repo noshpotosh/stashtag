@@ -1,0 +1,69 @@
+name: Publish Marketplace
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: SHA-256 of the already-verified release VSIX
+        required: true
+        type: string
+
+      channel:
+        description: Channel used to build the release VSIX
+        type: choice
+        options: [pre-release, stable]
+        default: pre-release
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-marketplace
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: publish
+    env:
+      STASHES_CHANNEL: ${{ inputs.channel }}
+      EXPECTED_SHA256: ${{ inputs.sha256 }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download the existing release VSIX and check its digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          file=$(node -p "require('./scripts/package-config').PACKAGE_FILENAME")
+          [[ "$EXPECTED_SHA256" =~ ^[a-f0-9]{64}$ ]] || exit 1
+          gh release download "$tag" --pattern "$file" --dir artifacts
+          cd artifacts
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$file" > "$file.sha256"
+          sha256sum --check "$file.sha256"
+
+      - run: npm run check
+      - run: npm run package:verify
+
+      - name: Test the exact package on minimum supported VS Code
+        run: xvfb-run -a npm run test:package
+        env:
+          VSCODE_VERSION: '1.90.0'
+
+      - name: Publish the verified package with OIDC
+        run: npm run publish:marketplace -- --oidc

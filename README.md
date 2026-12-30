@@ -4,7 +4,7 @@ Organize related Git stashes in one native VS Code Source Control tree. Assign m
 
 **VS Code 1.90+ · Git 2.32+ · Desktop and remote filesystem workspaces**
 
-![A tagged stash in Source Control and a comparison of the working and saved greeting.js](media/stashes.png)
+![A tagged stash in Source Control and a comparison of the working and saved greeting.js](https://raw.githubusercontent.com/noshpotosh/stashtag/main/media/stashes.png)
 
 ## Try your first stash
 
@@ -44,7 +44,7 @@ If text changes conflict, choose **Resolve in Merge Editor**. Base, Current, and
 
 **Restore Saved Version…** is a separate context action that replaces the working file with the exact stash snapshot after confirmation. It does not merge. Both single-file actions write only to the working file, even when you choose a staged version. Renames affect both paths. **Open Working File** opens the current file directly.
 
-![Restore confirmation showing the affected file and the Apply File button](media/apply-file-confirmation.png)
+![Restore confirmation showing the affected file and the Apply File button](https://raw.githubusercontent.com/noshpotosh/stashtag/main/media/apply-file-confirmation.png)
 
 When restoring a rename such as `report.md` to `Report.md`, Stashes checks whether the names refer to one file. If it cannot tell safely, it stops. Save or discard any unsaved edits under either name before retrying. On POSIX filesystems, file restores and merged changes respect existing access restrictions and the system permission mask for new files.
 
