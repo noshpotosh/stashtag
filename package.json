@@ -518,7 +518,7 @@
       }
     ]
   },
-  "icon": "media/icon.png",
+  "icon": ".github/project-icon.png",
   "extensionKind": [
     "workspace"
   ],
